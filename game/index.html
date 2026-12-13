@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashen Banner — Turn-Based Tactics</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div class="brand"><span class="sigil">⚑</span><div><h1>ASHEN BANNER</h1><p id="mission-line">Map I · The Sunken Ford — rout the Ashen Host</p></div></div>
+    <div id="phase-banner"><span id="phase-label">PLAYER PHASE</span><span id="turn-label">Turn 1</span></div>
+    <div class="top-actions">
+      <button id="btn-help" title="Help (H)">? Help</button>
+      <button id="btn-mute" title="Mute (M)">♪ Sound</button>
+      <button id="btn-restart" title="Restart map (R)">↺ Restart</button>
+      <button id="btn-end" class="primary" title="End turn (Enter)">End Turn ▸</button>
+    </div>
+  </header>
+  <section id="layout">
+    <div id="board-wrap">
+      <canvas id="board" width="864" height="648" aria-label="Tactics grid"></canvas>
+      <div id="toast" hidden></div>
+      <div id="overlay" hidden>
+        <div class="card">
+          <h2 id="overlay-title">Victory</h2>
+          <p id="overlay-text"></p>
+          <button id="overlay-btn" class="primary">Continue</button>
+        </div>
+      </div>
+      <div id="help" hidden>
+        <div class="card wide">
+          <h2>How to command</h2>
+          <ul>
+            <li><b>Click</b> a blue unit, then a <span class="sw move"></span> tile to move. <span class="sw atk"></span> tiles are in weapon range.</li>
+            <li><b>Hover</b> an enemy for the damage preview — hit %, damage, terrain cover, counterattack. Click to strike.</li>
+            <li>Each unit may <b>move once and act once</b>, in either order. <b>Tab</b> cycles ready units, <b>W</b> waits, <b>Enter</b> ends the turn.</li>
+            <li><b>Forest</b> hides (+20 evasion), <b>hills</b> extend ranged weapons, <b>ruins</b> blunt damage, water blocks all but the ford.</li>
+            <li>Abilities combine: Bram's <i>Shield Bash</i> stuns, Sella's <i>Volley</i> splashes, Odile's <i>Emberfall</i> burns a cross, Fen <i>Mends</i>, Wren <i>Dashes</i> after striking.</li>
+            <li>Rout every enemy on three maps. Fallen heroes return next map at half health; the banner must not fall.</li>
+          </ul>
+          <button id="help-close" class="primary">To battle</button>
+        </div>
+      </div>
+    </div>
+    <aside id="side">
+      <section class="panel" id="order-panel">
+        <h3>Turn Order</h3>
+        <ol id="turn-order"></ol>
+      </section>
+      <section class="panel" id="unit-panel">
+        <h3 id="unit-name">Select a unit</h3>
+        <div id="unit-body"><p class="muted">Click one of your five heroes. Blue tiles are movement, red tiles weapon range.</p></div>
+        <div id="ability-row"></div>
+      </section>
+      <section class="panel" id="preview-panel">
+        <h3>Combat Preview</h3>
+        <div id="preview-body"><p class="muted">Hover an enemy in range to see hit chance, damage and the counterattack before you commit.</p></div>
+      </section>
+      <section class="panel grow" id="log-panel">
+        <h3>Battle Log</h3>
+        <ul id="log"></ul>
+      </section>
+    </aside>
+  </section>
+  <footer id="hintbar">Click unit → move / attack · Tab next unit · W wait · Enter end turn · H help · M mute</footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
